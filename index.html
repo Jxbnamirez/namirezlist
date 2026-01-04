@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namirez</title>
+    <link rel="icon" type="image/png" href="./Knx_files/KNX.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1 class="title">NAMIREZ</h1>
+            <p class="subtitle">@ 2026</p>
+            
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="SEARCH MEMBER...">
+                <span class="search-line"></span>
+            </div>
+        </header>
+
+        <div class="member-grid" id="memberList">
+            </div>
+        
+        <div id="noMatch" class="no-result-msg">NO MATCHING MEMBER FOUND.</div>
+    </div>
+
+    <script>
+        const members = [
+            { name: "Toby Namirez", fb: "https://www.facebook.com/toby.namirez.2024" },
+            { name: "Suchart Namirez", fb: "https://www.facebook.com/SuchartNamirez" },
+            { name: "Lxcifer Namirez", fb: "https://www.facebook.com/lxcifer.namirez" },
+            { name: "Ater Namirez", fb: "https://www.facebook.com/ater.namirez" },
+            { name: "Designx Namirez", fb: "https://www.facebook.com/designx.cxw" },
+            { name: "Tae Namirez", fb: "https://www.facebook.com/TaeExzenfire" },
+            { name: "Zemon Namirez", fb: "https://www.facebook.com/zemon.namirez" },
+            { name: "Zecon Namirez", fb: "https://www.facebook.com/sunshi.xz" },
+            { name: "Golden Namirez", fb: "https://www.facebook.com/golden.namirez" },
+            { name: "Owen Namirez", fb: "https://www.facebook.com/OwenMithuna" },
+            { name: "Nut Namirez(HIGHHOT)", fb: "https://www.facebook.com/nut.brown.686318" },
+            { name: "Uma Namirez", fb: "https://www.facebook.com/profile.php?id=61553260838789" },
+            { name: "Rinrada Namirez", fb: "https://www.facebook.com/rinrada.namirez" },
+            { name: "Seven Namirez", fb: "https://www.facebook.com/phee.phee.1048" },
+            { name: "khonproad Namirez", fb: "https://www.facebook.com/khonproad.velda" },
+            { name: "Danglaek Namirez", fb: "https://www.facebook.com/danglake.maria" },
+            { name: "Best Namirez", fb: "https://www.facebook.com/best.paipibut" },
+            { name: "Youngjuun NBA", fb: "https://www.facebook.com/profile.php?id=100089007663714" },
+            { name: "Nongprem Namirez", fb: "https://www.facebook.com/nongpremddot" },
+            { name: "Taika Namirez", fb: "https://www.facebook.com/taika.snowonstyle" },
+            { name: "Jin Saint", fb: "https://www.facebook.com/jin.saint" }
+        ];
+
+        const grid = document.getElementById('memberList');
+        const searchInput = document.getElementById('searchInput');
+        const noMatch = document.getElementById('noMatch');
+
+        function renderMembers(data) {
+            grid.innerHTML = '';
+            data.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'member-card';
+                card.innerHTML = `
+                    <div class="img-box">
+                        <img src="./Knx_files/KNX.png" alt="Profile">
+                    </div>
+                    <h3>${m.name}</h3>
+                    <div class="social-wrapper">
+                        <a href="${m.fb}" target="_blank" class="fb-icon-btn">
+                            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12C2,17.25 5.92,21.57 11.05,22V14.28H8.2V11.16H11.05V8.91C11.05,5.92 12.8,4.25 15.45,4.25C16.71,4.25 17.81,4.42 18.15,4.46V7.4H16.42C14.94,7.4 14.69,8.23 14.69,9.15V11.16H18.06L17.58,14.28H14.69V22.05C19.82,21.57 23.75,17.25 23.75,12A10,10 0 0,0 12,2Z"></path></svg>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            noMatch.style.display = data.length === 0 ? 'block' : 'none';
+        }
+
+        renderMembers(members);
+
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase().trim();
+            const filtered = members.filter(m => m.name.toLowerCase().includes(val));
+            renderMembers(filtered);
+        });
+    </script>
+</body>
+</html>

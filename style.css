@@ -1,0 +1,184 @@
+/* --- Root Setup --- */
+:root {
+    --bg-color: #000000;
+    --card-bg: #0a0a0a;
+    --text-main: #ffffff;
+    --text-muted: #666666;
+    --border-color: #1a1a1a;
+    --accent: #ffffff;
+    --fb-color: #ffffff; /* เปลี่ยนเป็นสีขาวเพื่อให้เข้ากับโทนโมเดิร์น */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Kanit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+/* --- Header --- */
+header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.title {
+    font-weight: 500;
+    font-size: 3.5rem;
+    letter-spacing: 15px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+/* --- Search --- */
+.search-wrapper {
+    margin-top: 50px;
+    position: relative;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#searchInput {
+    width: 100%;
+    border: none;
+    padding: 15px 10px;
+    font-size: 0.9rem;
+    text-align: center;
+    outline: none;
+    letter-spacing: 2px;
+    background: transparent;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+
+.search-line {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--text-muted);
+    transform: scaleX(0.2);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#searchInput:focus + .search-line {
+    transform: scaleX(1);
+    background: var(--accent);
+}
+
+/* --- Grid & Cards --- */
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.member-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 40px 20px;
+    transition: all 0.4s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.member-card:hover {
+    border-color: #333333;
+    background: #0d0d0d;
+    transform: translateY(-5px);
+}
+
+.img-box {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    opacity: 0.5;
+    transition: 0.4s;
+}
+
+.member-card:hover .img-box {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.member-card h3 {
+    font-weight: 200;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    color: #eeeeee;
+}
+
+/* --- FB Icon Button --- */
+.social-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.fb-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.fb-icon-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-muted); /* เริ่มต้นเป็นสีเทา */
+    transition: all 0.3s ease;
+}
+
+.fb-icon-btn:hover {
+    border-color: var(--accent);
+    transform: rotate(360deg); /* หมุนเท่ๆ เมื่อ Hover */
+}
+
+.fb-icon-btn:hover svg {
+    fill: var(--accent); /* เปลี่ยนเป็นสีขาวสว่าง */
+}
+
+.no-result-msg {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 100px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    .title { font-size: 2.2rem; letter-spacing: 10px; }
+    .member-grid { grid-template-columns: 1fr; }
+}
